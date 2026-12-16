@@ -66,6 +66,19 @@ jobs:
           cache-disabled: true # namespace handles this
       - name: Apply Patches
         run: ./gradlew --init-script=/tmp/init.gradle ':versions:${{ needs.verify.outputs.project_name }}:setup'
+      - name: Verify patches rebuild cleanly
+        shell: bash
+        run: |
+          ./gradlew --init-script=/tmp/init.gradle ':versions:${{ needs.verify.outputs.project_name }}:rebuildPatches'
+          changes=$(git status --short --untracked-files=all -- "versions/${{ needs.verify.outputs.folder_name }}/patches/")
+          if [[ -n "$changes" ]]; then
+            echo 'Rebuilding patches produced changes:' >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo "$changes" >> $GITHUB_STEP_SUMMARY
+            echo '```' >> $GITHUB_STEP_SUMMARY
+            echo "::error::Rebuilding patches produced changes; update the patches before deploying."
+            exit 1
+          fi
       - name: Check for decompiler errors
         shell: bash
         run: |
