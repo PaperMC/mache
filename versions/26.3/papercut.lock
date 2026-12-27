@@ -1,0 +1,36 @@
+{
+  "minecraft": {
+    "id": "26.3",
+    "url": "https://piston-meta.mojang.com/v1/packages/8a56e718e635b6285e362744be29149f3402cc6c/26.3.json",
+    "sha1": "8a56e718e635b6285e362744be29149f3402cc6c"
+  },
+  "mache": null,
+  "artifacts": [
+    {
+      "name": "io.papermc.codebook:codebook-cli:2.1.0:all",
+      "url": "https://repo.papermc.io/repository/maven-public/io/papermc/codebook/codebook-cli/2.1.0/codebook-cli-2.1.0-all.jar",
+      "sha256": "371189a5b074403ad1d7b4cea5485d982c8ea0bf3fe112c0360b5c0cda5b4f73"
+    },
+    {
+      "name": "io.papermc.unpick-definitions:unpick-definitions:26.3-pre-2+build.1@zip",
+      "url": "https://repo.papermc.io/repository/maven-public/io/papermc/unpick-definitions/unpick-definitions/26.3-pre-2+build.1/unpick-definitions-26.3-pre-2+build.1.zip",
+      "sha256": "4f2b0d2655a3ee8f30a6a2c6a53e417366b618e491962189a6332605487d7c07"
+    },
+    {
+      "name": "org.vineflower:vineflower:1.12.0",
+      "url": "https://repo.papermc.io/repository/maven-public/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar",
+      "sha256": "1dfcfe974395734fa467ce620661c7623d05ba83670de0529b1fbd63ff548b9d"
+    },
+    {
+      "name": "org.jetbrains:annotations:24.0.1",
+      "url": "https://repo.papermc.io/repository/maven-public/org/jetbrains/annotations/24.0.1/annotations-24.0.1.jar",
+      "sha256": "61666dbce7e42e6c85b43c04fcfb8293a21dcb55b3c80e869270ce42c01a6b35"
+    },
+    {
+      "name": "com.google.code.findbugs:jsr305:3.0.2",
+      "url": "https://repo.papermc.io/repository/maven-public/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    }
+  ],
+  "snapshots": []
+}

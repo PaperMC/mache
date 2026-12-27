@@ -6,7 +6,8 @@ on:
       - 'snapshot/*'
     paths:
       - 'versions/*/patches/**'
-      - 'versions/*/build.gradle.kts'
+      - 'versions/*/papercut.json'
+      - 'versions/*/papercut.lock'
   workflow_dispatch:
 
 jobs:
@@ -31,11 +32,11 @@ jobs:
         id: verify_deps
         shell: bash
         run: |
-          if ! grep -qi -- '-SNAPSHOT"' "versions/${{ steps.version.outputs.folder_name }}/build.gradle.kts"; then
+          if jq -e '(.snapshots // []) == []' "versions/${{ steps.version.outputs.folder_name }}/papercut.lock" > /dev/null; then
             echo "all_release=true" >> $GITHUB_OUTPUT
           else
             echo "all_release=false" >> $GITHUB_OUTPUT
-            echo '⚠️ Not releasing since build.gradle.kts contains snapshots!' >> $GITHUB_STEP_SUMMARY
+            echo '⚠️ Not releasing since papercut.lock contains snapshots!' >> $GITHUB_STEP_SUMMARY
           fi
     outputs:
       folder_name: ${{ steps.version.outputs.folder_name }}
@@ -57,6 +58,7 @@ jobs:
         uses: namespacelabs/nscloud-cache-action@v1
         with:
           cache: gradle
+          path: ~/.cache/papercut
       - name: Setup gradle build cache
         run: |
           nsc cache gradle setup --init-gradle /tmp/init.gradle
@@ -65,7 +67,8 @@ jobs:
         with:
           cache-disabled: true # namespace handles this
       - name: Apply Patches
-        run: ./gradlew --init-script=/tmp/init.gradle ':versions:${{ needs.verify.outputs.project_name }}:setup'
+        working-directory: versions/${{ needs.verify.outputs.folder_name }}
+        run: ./papercutw apply
       - name: Tar sources
         run: tar --exclude '*/.git*' -cf sources.tar versions/${{ needs.verify.outputs.folder_name }}/src/
       - uses: actions/upload-artifact@v7
