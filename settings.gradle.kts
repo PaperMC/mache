@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("../sculptor")
     repositories {
         gradlePluginPortal()
         mavenCentral {
