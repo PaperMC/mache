@@ -1,5 +1,7 @@
 pluginManagement {
+    includeBuild("../sculptor")
     repositories {
+        gradlePluginPortal()
         mavenCentral {
             mavenContent { releasesOnly() }
         }
@@ -9,29 +11,12 @@ pluginManagement {
         maven("https://repo.papermc.io/repository/maven-releases/") {
             mavenContent { releasesOnly() }
         }
-        maven("https://maven.neoforged.net/releases") {
-            name = "Neoforged"
-            mavenContent {
-                releasesOnly()
-                includeGroupAndSubgroups("codechicken")
-                includeGroupAndSubgroups("net.covers1624")
-            }
-        }
     }
+}
+
+// Sets up the projects in versions/, and the tasks for managing them
+plugins {
+    id("io.papermc.sculptor") version "3.0.0"
 }
 
 rootProject.name = "mache"
-
-fun formatVersion(version: String): String {
-    val replaced = version.replace(".", "_")
-    return if (version.first().isLetter()) replaced else "v$replaced"
-}
-
-file("versions").listFiles()
-    ?.forEach { version ->
-        if (version.resolve("build.gradle.kts").exists()) {
-            val projectPath = ":versions:${formatVersion(version.name)}"
-            include(projectPath)
-            findProject(projectPath)!!.projectDir = version
-        }
-    }

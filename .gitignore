@@ -47,3 +47,6 @@ versions/**/runClient
 versions/*
 # Don't ignore the current version
 !versions/26.4.1
+
+# Runs a local build of papercut in this clone
+papercut-wrapper.local.properties

@@ -1,0 +1,54 @@
+{
+  "$schema": "papercut/schema.json",
+  "name": "mache",
+
+  "downloads": {
+    "repositories": [
+      "https://repo.papermc.io/repository/maven-public"
+    ]
+  },
+
+  "minecraft": {
+    "version": "26.4.1",
+    "side": "server",
+    "codebook": "io.papermc.codebook:codebook-cli:2.1.0:all",
+    "decompiler": "org.vineflower:vineflower:1.12.0",
+    "constants": "io.papermc.unpick-definitions:unpick-definitions:26.4.1-rc-2+build.3@zip",
+    "dependencies": {
+      "compileOnly": [
+        "org.jetbrains:annotations:24.0.1"
+      ]
+    },
+    "codebookArgs": [
+      "--temp-dir={tempDir}",
+      "--unpick-file={constantsFile}",
+      "--output={output}",
+      "--input={input}",
+      "--input-classpath={inputClasspath}",
+      "--hypo-parallelism=1"
+    ],
+    "decompilerArgs": [
+      "--synthetic-not-set=true",
+      "--ternary-constant-simplification=true",
+      "--include-runtime=current",
+      "--decompile-complex-constant-dynamic=true",
+      "--indent-string=    ",
+      "--decompile-inner=true",
+      "--remove-bridge=true",
+      "--decompile-generics=true",
+      "--ascii-strings=false",
+      "--remove-synthetic=true",
+      "--include-classpath=true",
+      "--inline-simple-lambdas=true",
+      "--ignore-invalid-bytecode=false",
+      "--bytecode-source-mapping=true",
+      "--dump-code-lines=true",
+      "--override-annotation=false",
+      "--skip-extra-files=true"
+    ],
+    "patches": {
+      "sources": "patches"
+    },
+    "output": "src/main"
+  }
+}
